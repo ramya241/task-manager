@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <header class="header">
+        <h1>📝 Task Manager</h1>
+        <p>Organize your tasks efficiently</p>
+      </header>
+
+      <!-- Stats Section -->
+      <div class="stats">
+        <div class="stat-card">
+          <div class="stat-number" id="totalTasks">0</div>
+          <div class="stat-label">Total Tasks</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="completedTasks">0</div>
+          <div class="stat-label">Completed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="pendingTasks">0</div>
+          <div class="stat-label">Pending</div>
+        </div>
+      </div>
+
+      <!-- Refresh Button -->
+      <div class="refresh-section">
+        <button id="refreshTasksButton" class="btn btn-secondary">
+          🔄 Refresh Tasks
+        </button>
+      </div>
+
+      <!-- Add Task Form -->
+      <div class="add-task-section">
+        <h2>Add New Task</h2>
+        <form id="addTaskForm" class="task-form">
+          <div class="form-group">
+            <input
+              type="text"
+              id="taskTitle"
+              placeholder="Task title..."
+              required
+              class="input-title"
+            />
+          </div>
+          <div class="form-group">
+            <textarea
+              id="taskDescription"
+              placeholder="Task description (optional)..."
+              class="input-description"
+              rows="3"
+            ></textarea>
+          </div>
+          <div class="form-group">
+            <label for="taskDueDate">Due Date (optional):</label>
+            <input
+              type="date"
+              id="taskDueDate"
+              class="input-date"
+            />
+          </div>
+          <button type="submit" class="btn btn-primary">Add Task</button>
+        </form>
+      </div>
+
+      <!-- Filter Section -->
+      <div class="filter-section">
+        <button class="filter-btn active" data-filter="all">All Tasks</button>
+        <button class="filter-btn" data-filter="pending">Pending</button>
+        <button class="filter-btn" data-filter="completed">Completed</button>
+      </div>
+
+      <!-- Tasks List -->
+      <div class="tasks-section">
+        <h2>Tasks</h2>
+        <div id="tasksList" class="tasks-list">
+          <div class="empty-state">
+            <p>No tasks yet. Add one to get started!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loading Indicator -->
+      <div id="loadingIndicator" class="loading-indicator hidden">
+        <div class="spinner"></div>
+        <p>Loading...</p>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
